@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Survival Farm – Mini jeu de gestion</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Survival Farm est un mini jeu de gestion de ferme en ligne, jouable par tout le monde.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="logo">
+        🌾 <span>Survival</span> Farm
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-pill">
+          <span id="ui-day-label">Jour 1</span> •
+          <span id="ui-time-label">Jour</span> •
+          <span id="ui-weather-label">☀️ Soleil</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container layout">
+      <!-- COLONNE GAUCHE : TERRAIN -->
+      <section class="panel panel-field">
+        <header class="panel-header">
+          <h2>Terrain</h2>
+          <span class="panel-sub">Clique sur une case pour planter ou récolter.</span>
+        </header>
+        <div id="field-grid" class="field-grid">
+          <!-- Cases générées par JS -->
+        </div>
+        <p class="panel-note" id="ui-field-note"></p>
+      </section>
+
+      <!-- COLONNE DROITE : HUD + BOUTIQUE + INVENTAIRE -->
+      <section class="panel panel-side">
+        <!-- HUD -->
+        <section class="hud">
+          <div class="hud-row">
+            <div class="hud-item">
+              <span class="hud-label">Argent</span>
+              <span class="hud-value" id="ui-money">0</span>
+            </div>
+            <div class="hud-item">
+              <span class="hud-label">Taille du terrain</span>
+              <span class="hud-value" id="ui-size">4×4</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- CULTURES -->
+        <section class="panel-block">
+          <header class="panel-block-header">
+            <h3>Graines 🌱</h3>
+            <span class="panel-sub">Choisis une graine puis clique sur une case vide.</span>
+          </header>
+          <div id="ui-crops-list" class="crops-list">
+            <!-- Boutons de graines générés par JS -->
+          </div>
+        </section>
+
+        <!-- BOUTIQUE -->
+        <section class="panel-block">
+          <header class="panel-block-header">
+            <h3>Boutique 🛒</h3>
+            <span class="panel-sub">Achète des améliorations pour ta ferme.</span>
+          </header>
+          <div class="shop-list" id="ui-shop-list">
+            <!-- Items boutique générés par JS -->
+          </div>
+        </section>
+
+        <!-- INVENTAIRE -->
+        <section class="panel-block">
+          <header class="panel-block-header">
+            <h3>Inventaire 🎒</h3>
+          </header>
+          <ul class="inventory-list" id="ui-inventory-list">
+            <!-- Inventaire généré par JS -->
+          </ul>
+        </section>
+
+        <!-- LOG / MESSAGES -->
+        <section class="panel-block">
+          <header class="panel-block-header">
+            <h3>Journal 📜</h3>
+          </header>
+          <div class="log" id="ui-log"></div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Survival Farm – mini jeu de gestion de ferme. Progression sauvegardée automatiquement dans ton navigateur.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="save.js"></script>
+  <script src="ui.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
